@@ -1,0 +1,18 @@
+<% if notice.present? %>
+  <p><%= notice %></p>
+<% end %>
+
+<article>
+  <h1><%= @post.title %></h1>
+  <p>Posted <%= time_ago_in_words(@post.created_at) %> ago</p>
+  
+  <div>
+    <%= simple_format(@post.body) %>
+  </div>
+
+  <p>
+    <%= link_to "Edit", edit_post_path(@post) %> |
+    <%= button_to "Delete", @post, method: :delete, data: { turbo_confirm: "Are you sure?" } %> |
+    <%= link_to "Back to Posts", posts_path %>
+  </p>
+</article>

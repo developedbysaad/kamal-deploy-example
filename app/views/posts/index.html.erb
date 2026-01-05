@@ -1,0 +1,21 @@
+<h1>Blog Posts</h1>
+
+<% if notice.present? %>
+  <p><%= notice %></p>
+<% end %>
+
+<%= link_to "New Post", new_post_path %>
+
+<% if @posts.any? %>
+  <% @posts.each do |post| %>
+    <article>
+      <h2><%= link_to post.title, post %></h2>
+      <p>Posted <%= time_ago_in_words(post.created_at) %> ago</p>
+      <p><%= truncate(post.body, length: 200) %></p>
+      <%= link_to "Read more", post %>
+    </article>
+    <hr>
+  <% end %>
+<% else %>
+  <p>No posts yet. <%= link_to "Create your first post!", new_post_path %></p>
+<% end %>

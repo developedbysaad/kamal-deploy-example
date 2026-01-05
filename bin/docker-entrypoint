@@ -1,0 +1,6 @@
+#!/bin/bash -e
+
+# Always prepare the database (create if missing, run migrations)
+./bin/rails db:prepare
+
+exec "${@}"

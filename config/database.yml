@@ -1,0 +1,58 @@
+# PostgreSQL Configuration
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("POSTGRES_HOST") { "localhost" } %>
+  username: <%= ENV.fetch("POSTGRES_USER") { "postgres" } %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD") { "" } %>
+
+development:
+  <<: *default
+  database: my_project_development
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+  database: my_project_test
+
+
+# Production uses PostgreSQL
+production:
+  primary:
+    adapter: postgresql
+    encoding: unicode
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+    database: <%= ENV['POSTGRES_DB'] || 'my_project_production' %>
+    host: <%= ENV['POSTGRES_HOST'] || 'localhost' %>
+    username: <%= ENV['POSTGRES_USER'] || 'postgres' %>
+    password: <%= ENV['POSTGRES_PASSWORD'] %>
+  cache:
+    adapter: postgresql
+    encoding: unicode
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+    database: <%= ENV['POSTGRES_DB'] || 'my_project_production' %>_cache
+    host: <%= ENV['POSTGRES_HOST'] || 'localhost' %>
+    username: <%= ENV['POSTGRES_USER'] || 'postgres' %>
+    password: <%= ENV['POSTGRES_PASSWORD'] %>
+    migrations_paths: db/cache_migrate
+  queue:
+    adapter: postgresql
+    encoding: unicode
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+    database: <%= ENV['POSTGRES_DB'] || 'my_project_production' %>_queue
+    host: <%= ENV['POSTGRES_HOST'] || 'localhost' %>
+    username: <%= ENV['POSTGRES_USER'] || 'postgres' %>
+    password: <%= ENV['POSTGRES_PASSWORD'] %>
+    migrations_paths: db/queue_migrate
+  cable:
+    adapter: postgresql
+    encoding: unicode
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+    database: <%= ENV['POSTGRES_DB'] || 'my_project_production' %>_cable
+    host: <%= ENV['POSTGRES_HOST'] || 'localhost' %>
+    username: <%= ENV['POSTGRES_USER'] || 'postgres' %>
+    password: <%= ENV['POSTGRES_PASSWORD'] %>
+    migrations_paths: db/cable_migrate
